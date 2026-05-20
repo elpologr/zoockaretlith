@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artista - Rap</title>
+    <style>
+        /* ===== BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            background-color: #000;
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        /* ===== 1. BANNER ===== */
+        .banner {
+            width: 100%;
+            height: 420px;
+            background-color: #111;
+            background-image: url('imagenes/banner1.jpg');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .banner::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.75) 100%);
+        }
+
+        .banner-placeholder {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1;
+            color: #444;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 600px) {
+            .banner { height: 240px; }
+        }
+
+        /* ===== 2. SECCIÓN DEL ARTISTA ===== */
+        .artista-info {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem 2rem 1.5rem;
+            text-align: center;
+        }
+
+        .artista-nombre {
+            font-size: 3rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #fff;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+
+        .artista-descripcion {
+            font-size: 1rem;
+            color: #aaa;
+            line-height: 1.7;
+            max-width: 560px;
+            margin: 0 auto;
+        }
+
+        .artista-separador {
+            width: 48px;
+            height: 3px;
+            background: #fff;
+            margin: 1.5rem auto;
+            border-radius: 2px;
+        }
+
+        /* ===== 3. GRID DE TARJETAS ===== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem 4rem 1.5rem;
+        }
+
+        .grid-tarjetas {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        /* ===== TARJETA ===== */
+        .tarjeta {
+            display: block;
+            text-decoration: none;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #111;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            aspect-ratio: 1 / 1;
+        }
+
+        .tarjeta:hover {
+            transform: translateY(-4px) scale(1.01);
+            box-shadow: 0 12px 40px rgba(255,255,255,0.08);
+        }
+
+        .tarjeta img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: opacity 0.3s ease;
+        }
+
+        .tarjeta:hover img {
+            opacity: 0.85;
+        }
+
+        /* Overlay al hover */
+        .tarjeta-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.55);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+
+        .tarjeta:hover .tarjeta-overlay {
+            opacity: 1;
+        }
+
+        .tarjeta-overlay-icono {
+            width: 48px;
+            height: 48px;
+            border: 2px solid #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Placeholder para imagen no asignada */
+        .tarjeta-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            color: #333;
+            background: #111;
+        }
+
+        .tarjeta-placeholder span {
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 480px) {
+            .grid-tarjetas {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+            .artista-nombre { font-size: 2rem; }
+        }
+
+        /* ===== REDES SOCIALES ===== */
+        .redes-sociales {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-top: 1.8rem;
+        }
+
+        .red-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            border-radius: 6px;
+            padding: 0.5rem 1.1rem;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .red-btn:hover {
+            transform: translateY(-2px);
+            opacity: 0.85;
+        }
+
+        .red-btn.youtube  { background: #ff0000; color: #fff; }
+        .red-btn.instagram { background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); color: #fff; }
+        .red-btn.facebook  { background: #1877f2; color: #fff; }
+        .red-btn.tiktok    { background: #010101; color: #fff; border: 1px solid #333; }
+    </style>
+</head>
+<body>
+
+    <!-- ===== 1. BANNER ===== -->
+    <!-- Cambia src en background-image por la ruta de tu imagen -->
+    <div class="banner" id="banner">
+        <div class="banner-placeholder">Coloca aquí tu imagen de banner</div>
+    </div>
+
+    <!-- ===== 2. NOMBRE Y DESCRIPCIÓN DEL ARTISTA ===== -->
+    <!-- Edita el nombre y la descripción aquí directamente -->
+    <section class="artista-info">
+        <h1 class="artista-nombre">Zoocka Retlith</h1>
+        <div class="artista-separador"></div>
+        <p class="artista-descripcion">
+            Rap, de mi para quien quiera escucharlo.
+        </p>
+        <div class="redes-sociales">
+            <!-- YouTube -->
+            <a class="red-btn youtube" href="https://www.youtube.com/@Zoocka-retlith" target="_blank" rel="noopener noreferrer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><polygon fill="#ff0000" points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>
+                YouTube
+            </a>
+            <!-- Instagram -->
+            <a class="red-btn instagram" href="https://www.instagram.com/zoocka_retlith/" target="_blank" rel="noopener noreferrer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="#fff" stroke="none"/></svg>
+                Instagram
+            </a>
+            <!-- Facebook -->
+            <a class="red-btn facebook" href="https://www.facebook.com/dante.colctor" target="_blank" rel="noopener noreferrer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                Facebook
+            </a>
+            <!-- TikTok -->
+            <a class="red-btn tiktok" href="https://www.tiktok.com/@zoocka_retlith" target="_blank" rel="noopener noreferrer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.16 8.16 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07z"/></svg>
+                TikTok
+            </a>
+        </div>
+    </section>
+
+    <!-- ===== 3. TARJETAS (cada una redirige a un link) ===== -->
+    <div class="container">
+        <div class="grid-tarjetas" id="grid-tarjetas">
+
+            <!--
+                CÓMO AGREGAR UNA TARJETA:
+                <a class="tarjeta" href="TU_LINK_AQUÍ" target="_blank">
+                    <img src="imagenes/tu-imagen.jpg" alt="Descripción">
+                    <div class="tarjeta-overlay">
+                        <div class="tarjeta-overlay-icono">
+                            <svg .../>
+                        </div>
+                    </div>
+                </a>
+            -->
+
+            <!-- TARJETA 1 -->
+            <a class="tarjeta" href="https://www.youtube.com/watch?v=cZr3lLQg6JI" target="_blank" data-num="1">
+                <img src="imagenes/portadacancion3.jpg" alt="Canción 1">
+                <div class="tarjeta-placeholder">
+                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="1.5">
+                        <rect x="3" y="3" width="18" height="18" rx="2"/>
+                        <circle cx="8.5" cy="8.5" r="1.5"/>
+                        <path d="m21 15-5-5L5 21"/>
+                    </svg>
+                    <span>Tarjeta 1</span>
+                </div>
+                <div class="tarjeta-overlay">
+                    <div class="tarjeta-overlay-icono">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                            <polyline points="15 3 21 3 21 9"/>
+                            <line x1="10" y1="14" x2="21" y2="3"/>
+                        </svg>
+                    </div>
+                </div>
+            </a>
+
+            <!-- TARJETA 2 -->
+            <a class="tarjeta" href="https://www.youtube.com/watch?v=RCD-dCn7z4E" target="_blank" data-num="2">
+                <img src="imagenes/portadacancion2.jpg" alt="Canción 2">
+                <div class="tarjeta-placeholder">
+                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="1.5">
+                        <rect x="3" y="3" width="18" height="18" rx="2"/>
+                        <circle cx="8.5" cy="8.5" r="1.5"/>
+                        <path d="m21 15-5-5L5 21"/>
+                    </svg>
+                    <span>Tarjeta 2</span>
+                </div>
+                <div class="tarjeta-overlay">
+                    <div class="tarjeta-overlay-icono">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                            <polyline points="15 3 21 3 21 9"/>
+                            <line x1="10" y1="14" x2="21" y2="3"/>
+                        </svg>
+                    </div>
+                </div>
+            </a>
+
+            <!-- TARJETA 3 -->
+            <a class="tarjeta" href="https://www.youtube.com/watch?v=1z8IEmIek50" target="_blank" data-num="3">
+                <img src="imagenes/portadacancion1.jpg" alt="Canción 3">
+                <div class="tarjeta-placeholder">
+                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="1.5">
+                        <rect x="3" y="3" width="18" height="18" rx="2"/>
+                        <circle cx="8.5" cy="8.5" r="1.5"/>
+                        <path d="m21 15-5-5L5 21"/>
+                    </svg>
+                    <span>Tarjeta 3</span>
+                </div>
+                <div class="tarjeta-overlay">
+                    <div class="tarjeta-overlay-icono">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                            <polyline points="15 3 21 3 21 9"/>
+                            <line x1="10" y1="14" x2="21" y2="3"/>
+                        </svg>
+                    </div>
+                </div>
+            </a>
+
+            <!-- TARJETA 4 -->
+            <a class="tarjeta" href="#" target="_blank" data-num="4">
+                <div class="tarjeta-placeholder">
+                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="1.5">
+                        <rect x="3" y="3" width="18" height="18" rx="2"/>
+                        <circle cx="8.5" cy="8.5" r="1.5"/>
+                        <path d="m21 15-5-5L5 21"/>
+                    </svg>
+                    <span>Tarjeta 4</span>
+                </div>
+                <div class="tarjeta-overlay">
+                    <div class="tarjeta-overlay-icono">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                            <polyline points="15 3 21 3 21 9"/>
+                            <line x1="10" y1="14" x2="21" y2="3"/>
+                        </svg>
+                    </div>
+                </div>
+            </a>
+
+            <!-- TARJETA 5 -->
+            <a class="tarjeta" href="#" target="_blank" data-num="5">
+                <div class="tarjeta-placeholder">
+                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="1.5">
+                        <rect x="3" y="3" width="18" height="18" rx="2"/>
+                        <circle cx="8.5" cy="8.5" r="1.5"/>
+                        <path d="m21 15-5-5L5 21"/>
+                    </svg>
+                    <span>Tarjeta 5</span>
+                </div>
+                <div class="tarjeta-overlay">
+                    <div class="tarjeta-overlay-icono">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                            <polyline points="15 3 21 3 21 9"/>
+                            <line x1="10" y1="14" x2="21" y2="3"/>
+                        </svg>
+                    </div>
+                </div>
+            </a>
+
+            <!-- TARJETA 6 -->
+            <a class="tarjeta" href="#" target="_blank" data-num="6">
+                <div class="tarjeta-placeholder">
+                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="1.5">
+                        <rect x="3" y="3" width="18" height="18" rx="2"/>
+                        <circle cx="8.5" cy="8.5" r="1.5"/>
+                        <path d="m21 15-5-5L5 21"/>
+                    </svg>
+                    <span>Tarjeta 6</span>
+                </div>
+                <div class="tarjeta-overlay">
+                    <div class="tarjeta-overlay-icono">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                            <polyline points="15 3 21 3 21 9"/>
+                            <line x1="10" y1="14" x2="21" y2="3"/>
+                        </svg>
+                    </div>
+                </div>
+            </a>
+
+        </div>
+    </div>
+
+    <script>
+        // ===== REEMPLAZAR PLACEHOLDERS POR IMÁGENES REALES =====
+        // Cuando una tarjeta tiene una imagen asignada, oculta el placeholder.
+        document.querySelectorAll('.tarjeta img').forEach(img => {
+            img.addEventListener('load', function() {
+                const placeholder = this.closest('.tarjeta')?.querySelector('.tarjeta-placeholder');
+                if (placeholder) placeholder.style.display = 'none';
+            });
+            img.addEventListener('error', function() {
+                this.style.display = 'none';
+            });
+        });
+    </script>
+
+</body>
+</html>
